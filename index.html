@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Yachtclub Doppelkopfabend
+    </title>
+
+    <meta
+        name="theme-color"
+        content="#6b4f34">
+
+    <link
+        rel="manifest"
+        href="manifest.json">
+
+    <link
+        rel="stylesheet"
+        href="css/app.css">
+
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- ===================================== -->
+    <!-- HEADER                                -->
+    <!-- ===================================== -->
+
+    <header class="app-header">
+
+        <div class="header-card">
+
+            <h1>
+                Yachtclub Doppelkopfabend
+            </h1>
+
+            <p>
+                Doppelkopf Scoring Board
+            </p>
+
+        </div>
+
+    </header>
+
+    <!-- ===================================== -->
+    <!-- SETUP SCREEN                          -->
+    <!-- ===================================== -->
+
+    <section
+        id="setupScreen"
+        class="screen active">
+
+        <div class="card">
+
+            <h2>
+                Spieler erfassen
+            </h2>
+
+            <div class="player-grid">
+
+                <div class="input-group">
+
+                    <label for="player1">
+                        Spieler 1
+                    </label>
+
+                    <input
+                        id="player1"
+                        type="text"
+                        autocomplete="off"
+                        value="Tim">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="player2">
+                        Spieler 2
+                    </label>
+
+                    <input
+                        id="player2"
+                        type="text"
+                        autocomplete="off"
+                        value="Stefan B.">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="player3">
+                        Spieler 3
+                    </label>
+
+                    <input
+                        id="player3"
+                        type="text"
+                        autocomplete="off"
+                        value="Hacky">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="player4">
+                        Spieler 4
+                    </label>
+
+                    <input
+                        id="player4"
+                        type="text"
+                        autocomplete="off"
+                        value="Stefan H.">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="player5">
+                        Spieler 5 (optional)
+                    </label>
+
+                    <input
+                        id="player5"
+                        type="text"
+                        autocomplete="off"
+                        value="Domme">
+
+                </div>
+
+            </div>
+
+            <div class="action-row">
+
+                <button
+                    id="startGameBtn">
+
+                    Doppelkopfrunde starten
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- DEALER DIALOG                         -->
+    <!-- ===================================== -->
+
+    <dialog id="dealerDialog">
+
+        <h2>
+            Erster Geber
+        </h2>
+
+        <p>
+            Wer beginnt als Geber?
+        </p>
+
+        <div
+            id="dealerSelection">
+        </div>
+
+        <div class="dialog-actions">
+
+            <button
+                id="confirmDealerBtn"
+                type="button">
+
+                Weiter
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ===================================== -->
+    <!-- SEATING ORDER DIALOG                  -->
+    <!-- ===================================== -->
+
+    <dialog id="seatDialog">
+
+        <h2>
+            Sitzordnung
+        </h2>
+
+        <p>
+            Reihenfolge im Uhrzeigersinn festlegen
+        </p>
+
+        <ul
+            id="seatOrderList">
+        </ul>
+
+        <div class="dialog-actions">
+
+            <button
+                id="confirmSeatOrderBtn"
+                type="button">
+
+                Spiel starten
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ===================================== -->
+    <!-- GAME SCREEN                           -->
+    <!-- ===================================== -->
+
+    <section
+        id="gameScreen"
+        class="screen">
+
+        <div class="score-card">
+
+            <div class="table-wrapper">
+
+                <table id="scoreTable">
+
+                    <thead id="tableHead">
+                    </thead>
+
+                    <tbody id="tableBody">
+                    </tbody>
+
+                    <tfoot id="tableFoot">
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button
+                id="nextRoundBtn"
+                disabled>
+
+                Nächste Partie
+
+            </button>
+
+            <button
+                id="finishGameBtn"
+                disabled>
+
+                Spielabend beenden
+
+            </button>
+
+            <button
+                id="cancelGameBtn">
+
+                Spiel abbrechen
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- RESULT SCREEN                         -->
+    <!-- ===================================== -->
+
+    <section
+        id="resultsScreen"
+        class="screen">
+
+        <div class="card">
+
+            <div
+                id="winnerBox">
+            </div>
+
+            <div
+                id="rankingTableContainer">
+            </div>
+
+            <div
+                id="statisticsContainer">
+            </div>
+
+            <div class="action-row">
+
+                <button
+                    id="newGameBtn">
+
+                    Neuer Spielabend
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ===================================== -->
+<!-- JAVASCRIPT                            -->
+<!-- ===================================== -->
+
+<script src="js/dealer.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>

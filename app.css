@@ -1,0 +1,36 @@
+document.addEventListener(
+    "DOMContentLoaded",
+    async () => {
+
+        if (
+            "serviceWorker" in navigator
+        ) {
+
+            try {
+
+                await navigator
+                    .serviceWorker
+                    .register(
+                        "./service-worker.js"
+                    );
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+            }
+#seatOrderList div {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+        }
+
+        UI.initialize();
+
+    }
+);

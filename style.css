@@ -1,0 +1,423 @@
+/* =======================================================
+   RESET
+======================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family:
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    color: #1f2937;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5a2b 0%,
+            #9a6b39 20%,
+            #7d5230 40%,
+            #a07444 60%,
+            #7f552e 80%,
+            #8b5a2b 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* =======================================================
+   APP CONTAINER
+======================================================= */
+
+#app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* =======================================================
+   HEADER
+======================================================= */
+
+.app-header {
+    margin-bottom: 20px;
+}
+
+.header-card {
+    position: relative;
+
+    background: rgba(250,248,242,0.96);
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.15);
+}
+
+.header-card::before {
+    content:
+        "♠     ♥     ♦     ♣";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    top: 18px;
+
+    text-align: center;
+
+    font-size: 56px;
+
+    opacity: 0.05;
+
+    pointer-events: none;
+}
+
+.header-card h1 {
+    position: relative;
+
+    margin: 0;
+
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+
+    color: #2f2419;
+}
+
+.header-card p {
+    margin: 8px 0 0 0;
+
+    font-size: 1rem;
+
+    color: #6b7280;
+}
+
+/* =======================================================
+   ALLGEMEINE KARTEN
+======================================================= */
+
+.card,
+.score-card {
+    position: relative;
+
+    background:
+        rgba(250,248,242,0.97);
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.18);
+}
+
+.card::before,
+.score-card::before {
+    content:
+        "♠";
+
+    position: absolute;
+
+    top: 12px;
+    right: 22px;
+
+    font-size: 48px;
+
+    opacity: .05;
+}
+
+.card::after,
+.score-card::after {
+    content:
+        "♦";
+
+    position: absolute;
+
+    bottom: 12px;
+    left: 22px;
+
+    font-size: 48px;
+
+    opacity: .05;
+}
+
+/* =======================================================
+   SCREENS
+======================================================= */
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* =======================================================
+   SPIELEREINGABE
+======================================================= */
+
+.player-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+
+    font-size: 16px;
+}
+
+.input-group input:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* =======================================================
+   BUTTONS
+======================================================= */
+
+.action-row,
+.button-group {
+    margin-top: 20px;
+
+    display: grid;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    transition:
+        background .2s ease,
+        transform .1s ease;
+}
+
+button:hover {
+    background: #f9fafb;
+}
+
+button:active {
+    transform: scale(.99);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* =======================================================
+   DIALOGE
+======================================================= */
+
+dialog {
+    width: min(600px, 95vw);
+
+    border: none;
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    background: #faf8f2;
+
+    box-shadow:
+        0 12px 32px rgba(0,0,0,.25);
+}
+
+dialog::backdrop {
+    background:
+        rgba(0,0,0,.45);
+}
+
+.dialog-actions {
+    margin-top: 20px;
+}
+
+/* =======================================================
+   SITZLISTE
+======================================================= */
+
+.seat-list {
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.seat-list li {
+    padding: 12px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    border: 1px solid #d1d5db;
+}
+
+/* =======================================================
+   TABELLE
+======================================================= */
+
+.table-wrapper {
+    overflow-x: hidden;
+}
+
+#scoreTable {
+    width: 100%;
+    border-collapse: collapse;
+
+    table-layout: fixed;
+}
+
+#scoreTable th,
+#scoreTable td {
+
+    border: 1px solid #dddddd;
+
+    text-align: center;
+
+    padding: 10px 6px;
+
+    font-size: .95rem;
+}
+
+#scoreTable thead th {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 10;
+
+    background: #faf8f2;
+
+    color: #111827;
+
+    font-weight: 700;
+}
+
+/* Aktiver Geber */
+
+.dealer-active {
+
+    background: #1d4ed8 !important;
+
+    color: white !important;
+
+}
+
+/* Aktueller Aussetzer */
+
+.player-paused {
+
+    background: #e5e7eb;
+
+    color: #6b7280;
+
+}
+
+/* Summenzeile */
+
+#scoreTable tfoot td {
+
+    font-weight: 700;
+
+    background: #f3f4f6;
+
+}
+
+/* Rundennummer */
+
+.round-column {
+
+    width: 70px;
+
+    font-weight: 700;
+}
+
+/* Betragseingabe */
+
+.score-input {
+
+    width: 100%;
+
+    min-height: 40px;
+
+    border: none;
+
+    background: transparent;
+
+    text-align: center;
+
+    font-size: .95rem;
+}
+
+.score-input:focus {
+
+    outline: none;
+
+    background:
+        rgba(37,99
