@@ -1,0 +1,713 @@
+/* ==========================================================
+   RESET
+========================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+
+    --wood-1: #a17246;
+    --wood-2: #8a5c34;
+    --wood-3: #6b4423;
+
+    --gold: #d4af37;
+
+    --card: #faf8f2;
+    --card-border: #d6d3d1;
+
+    --blue: #1d4ed8;
+    --blue-dark: #1e3a8a;
+
+    --text: #1f2937;
+    --muted: #6b7280;
+
+    --shadow:
+        0 15px 35px rgba(0,0,0,.18);
+
+}
+
+html,
+body {
+
+    margin: 0;
+    min-height: 100%;
+
+    font-family:
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+
+}
+
+/* ==========================================================
+   HINTERGRUND
+========================================================== */
+
+body {
+
+    color: var(--text);
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(255,255,255,0.08),
+            transparent 55%
+        ),
+
+        linear-gradient(
+            135deg,
+            var(--wood-1),
+            var(--wood-2),
+            var(--wood-3)
+        );
+
+    background-attachment: fixed;
+
+    position: relative;
+
+}
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background:
+
+        repeating-linear-gradient(
+            90deg,
+            rgba(255,255,255,.025),
+            rgba(255,255,255,.025) 2px,
+            transparent 2px,
+            transparent 30px
+        );
+
+    pointer-events: none;
+
+}
+
+/* ==========================================================
+   APP
+========================================================== */
+
+#app {
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 18px;
+
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.app-header {
+
+    margin-bottom: 24px;
+
+}
+
+.header-card {
+
+    position: relative;
+
+    text-align: center;
+
+    background:
+        rgba(250,248,242,.96);
+
+    border-radius: 22px;
+
+    padding: 32px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+}
+
+.header-card::before {
+
+    content: "♥10";
+
+    position: absolute;
+
+    top: -20px;
+    left: 30px;
+
+    font-size: 120px;
+
+    color: #b91c1c;
+
+    opacity: .06;
+
+}
+
+.header-card::after {
+
+    content: "♦A";
+
+    position: absolute;
+
+    right: 30px;
+    bottom: -10px;
+
+    font-size: 110px;
+
+    color: #b91c1c;
+
+    opacity: .05;
+
+}
+
+.header-card h1 {
+
+    margin: 0;
+
+    color: #3a2414;
+
+    font-size:
+        clamp(2rem,4vw,3rem);
+
+}
+
+.header-card p {
+
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 1rem;
+
+}
+
+/* ==========================================================
+   SCREENS
+========================================================== */
+
+.screen {
+
+    display: none;
+
+}
+
+.screen.active {
+
+    display: block;
+
+}
+
+/* ==========================================================
+   KARTEN
+========================================================== */
+
+.card,
+.score-card {
+
+    background:
+        rgba(250,248,242,.97);
+
+    border-radius: 22px;
+
+    padding: 24px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.16);
+
+}
+
+.card::before,
+.score-card::before {
+
+    content: "♥";
+
+    position: absolute;
+
+    left: -5px;
+    top: 0;
+
+    font-size: 130px;
+
+    color: #b91c1c;
+
+    opacity: .03;
+
+}
+
+.card::after,
+.score-card::after {
+
+    content: "♦";
+
+    position: absolute;
+
+    right: 10px;
+    bottom: -20px;
+
+    font-size: 130px;
+
+    color: #b91c1c;
+
+    opacity: .03;
+
+}
+
+/* ==========================================================
+   SPIELER
+========================================================== */
+
+.player-grid {
+
+    display: grid;
+
+    gap: 16px;
+
+}
+
+.input-group {
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 16px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+}
+
+.input-group label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 600;
+
+}
+
+.input-group input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--card-border);
+
+    font-size: 16px;
+
+}
+
+.input-group input:focus {
+
+    outline: none;
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 4px rgba(212,175,55,.15);
+
+}
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+button {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 12px 18px;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s,
+        opacity .15s;
+
+}
+
+button:hover:not(:disabled) {
+
+    transform:
+        translateY(-2px);
+
+}
+
+button:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+}
+
+#startGameBtn,
+#confirmDealerBtn,
+#confirmSeatOrderBtn,
+#nextRoundBtn,
+#finishGameBtn,
+#newGameBtn {
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue-dark)
+        );
+
+    color: white;
+
+}
+
+#cancelGameBtn {
+
+    background: #efefef;
+
+}
+
+.action-row,
+.button-group {
+
+    display: grid;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+}
+
+/* ==========================================================
+   DIALOGE
+========================================================== */
+
+dialog {
+
+    border: none;
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    width:
+        min(680px,95vw);
+
+    background:
+        var(--card);
+
+}
+
+dialog::backdrop {
+
+    background:
+        rgba(0,0,0,.45);
+
+}
+
+#dealerSelection {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.dealer-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+}
+
+/* ==========================================================
+   SITZORDNUNG
+========================================================== */
+
+#seatOrderList {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+#seatOrderList li {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-radius: 12px;
+
+    padding: 12px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+}
+
+#seatOrderList div {
+
+    display: flex;
+
+    gap: 8px;
+
+    align-items: center;
+
+}
+
+/* ==========================================================
+   TABELLE
+========================================================== */
+
+.table-wrapper {
+
+    overflow-x: auto;
+
+}
+
+#scoreTable {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+
+}
+
+#scoreTable th,
+#scoreTable td {
+
+    border: 1px solid #d1d5db;
+
+    text-align: center;
+
+    padding: 10px;
+
+    background: white;
+
+}
+
+#scoreTable thead th {
+
+    position: sticky;
+
+    top: 0;
+
+    background: #f8fafc;
+
+    z-index: 10;
+
+}
+
+.round-column {
+
+    font-weight: 700;
+
+    width: 70px;
+
+}
+
+.dealer-active {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1e40af
+        ) !important;
+
+    color: white !important;
+
+}
+
+.player-paused {
+
+    background:
+        #e5e7eb !important;
+
+    color:
+        #6b7280;
+
+    font-weight: 700;
+
+}
+
+.score-input {
+
+    width: 100%;
+
+    border: 1px solid #d6d3d1;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    padding: 8px;
+
+    background: #fafaf8;
+
+}
+
+.score-input:focus {
+
+    outline: none;
+
+    border-color: var(--gold);
+
+    background: white;
+
+}
+
+tfoot td {
+
+    position: sticky;
+
+    bottom: 0;
+
+    background:
+        #f3f4f6 !important;
+
+    font-weight: 700;
+
+}
+
+/* ==========================================================
+   ERGEBNISSE
+========================================================== */
+
+#resultsScreen {
+
+    text-align: center;
+
+}
+
+#winnerBox {
+
+    margin-bottom: 24px;
+
+}
+
+#winnerBox h2 {
+
+    margin-top: 0;
+
+    font-size: 2rem;
+
+    color: #b8860b;
+
+}
+
+.result-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+}
+
+.result-table th,
+.result-table td {
+
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    background: white;
+
+}
+
+.statistics-card {
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: white;
+
+    border-radius: 12px;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (min-width: 768px) {
+
+    .player-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+    .button-group {
+
+        grid-template-columns:
+            repeat(3,1fr);
+
+    }
+
+}
+
+@media (min-width: 1200px) {
+
+    .player-grid {
+
+        grid-template-columns:
+            repeat(3,1fr);
+
+    }
+
+}
