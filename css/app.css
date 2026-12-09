@@ -48,28 +48,21 @@ body {
 ========================================================== */
 
 body {
-
-    color: var(--text);
-
+ 
     background:
-
-        radial-gradient(
-            circle at center,
-            rgba(255,255,255,0.08),
-            transparent 55%
-        ),
-
         linear-gradient(
-            135deg,
-            var(--wood-1),
-            var(--wood-2),
-            var(--wood-3)
-        );
-
+            rgba(20,20,20,0.35),
+            rgba(20,20,20,0.35)
+        ),
+ 
+        url("../assets/images/tisch.jpg");
+ 
+    background-size: cover;
+ 
+    background-position: center;
+ 
     background-attachment: fixed;
-
-    position: relative;
-
+ 
 }
 
 body::before {
