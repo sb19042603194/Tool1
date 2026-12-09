@@ -198,6 +198,27 @@ body::before {
 
 }
 
+.score-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 90px;
+    height: 90px;
+
+    background:
+        url("../assets/images/bier.jpg")
+        center/contain
+        no-repeat;
+
+    opacity: .06;
+
+}
+
 /* ==========================================================
    SCREENS
 ========================================================== */
