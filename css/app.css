@@ -65,6 +65,7 @@ body {
  
 }
 
+
 body::before {
 
     content: "";
@@ -107,6 +108,19 @@ body::before {
 .app-header {
 
     margin-bottom: 24px;
+
+}
+
+.header-logo img {
+
+    width: 90px;
+
+    height: auto;
+
+    filter:
+        drop-shadow(
+            0 6px 12px rgba(0,0,0,.2)
+        );
 
 }
 
