@@ -1,10 +1,29 @@
-/* ==========================================================
-   app.js
-========================================================== */
-
 document.addEventListener(
     "DOMContentLoaded",
     async () => {
+
+        const dateElement =
+            document.getElementById(
+                "gameDate"
+            );
+
+        if (dateElement) {
+
+            const today =
+                new Date();
+
+            dateElement.textContent =
+                today.toLocaleDateString(
+                    "de-DE",
+                    {
+                        weekday: "long",
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    }
+                );
+
+        }
 
         if (
             "serviceWorker" in navigator
@@ -18,14 +37,9 @@ document.addEventListener(
                         "./service-worker.js"
                     );
 
-                console.log(
-                    "Service Worker registriert."
-                );
-
             } catch (error) {
 
                 console.error(
-                    "Service Worker Fehler:",
                     error
                 );
 
